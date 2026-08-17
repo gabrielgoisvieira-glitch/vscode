@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Gigante da Colina - Notícias do Vasco</title>
+    <style>
+        :root {
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --text-secondary: #666666;
+            --primary-color: #002d62;
+            --accent-color: #ce1126;
+            --border-color: #e0e0e0;
+            --header-bg: #001a38;
+            --base-font-size: 16px;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --text-secondary: #a0a0a0;
+            --primary-color: #1e3a8a;
+            --accent-color: #ef4444;
+            --border-color: #2d2d2d;
+            --header-bg: #0a0f1d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        html {
+            font-size: var(--base-font-size);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--header-bg);
+            color: #ffffff;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+        }
+
+        .logo-area h1 {
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .accessibility-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .accessibility-btn, .theme-toggle, .color-picker-wrapper {
+            background: none;
+            border: 2px solid #ffffff;
+            color: #ffffff;
+            padding: 0.5rem 0.8rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .accessibility-btn:hover, .theme-toggle:hover, .color-picker-wrapper:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Estilo do Seletor de Cores do Fundo */
+        .color-picker-wrapper label {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .color-picker-wrapper input[type="color"] {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            background-color: transparent;
+            border: none;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+
+        .color-picker-wrapper input[type="color"]::-webkit-color-swatch {
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .post-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .post-meta {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 15px;
+        }
+
+        .post-title {
+            font-size: 2.2rem;
+            color: var(--text-color);
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+        }
+
+        /* Imagem Leve e Otimizada */
+        .post-image-container {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+
+        .post-image {
+            max-width: 100%;
+            height: auto;
+            max-height: 380px;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        /* Formatação de Grade para os Múltiplos YouTube Shorts */
+        .shorts-grid {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        .post-shorts-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 280px;
+            height: 500px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            background-color: #000000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .post-shorts-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .image-caption {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-align: center;
+            padding: 0.5rem;
+            font-style: italic;
+        }
+
+        .post-content p {
+            margin-bottom: 1.2rem;
+            font-size: 1.1rem;
+        }
+
+        .post-content h3 {
+            margin: 1.8rem 0 0.8rem 0;
+            color: var(--accent-color);
+        }
+
+        .info-box {
+            background-color: rgba(206, 17, 38, 0.05);
+            border-left: 4px solid var(--accent-color);
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .match-details {
+            background-color: rgba(0, 0, 0, 0.02);
+            border: 1px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 1.2rem 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        [data-theme="dark"] .match-details {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .match-details ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .match-details li {
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .sources-box {
+            margin-top: 2rem;
+            padding: 1.2rem;
+            background-color: rgba(0, 0, 0, 0.03);
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        [data-theme="dark"] .sources-box {
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .sources-box h4 {
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .sources-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .sources-box li {
+            margin-bottom: 0.4rem;
+        }
+
+        .sources-box a, .post-content a {
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+
+        .interactions {
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .like-btn {
+            background-color: transparent;
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .like-btn:hover {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            transform: scale(1.05);
+        }
+
+        .like-btn.liked {
+            background-color: var(--accent-color);
+            color: #ffffff;
+        }
+
+        .like-count {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 3rem;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body data-theme="dark">
+
+    <header>
+        <div class="logo-area">
+            <img src="image_f8edc5.png" alt="Escudo Vasco" class="logo-img">
+            <h1>Blog Cruzmaltino</h1>
+        </div>
+        
+        <!-- Controles de Acessibilidade -->
+        <div class="accessibility-controls">
+            <!-- Botão de Cor do Fundo -->
+            <div class="color-picker-wrapper" title="Escolha qualquer cor para o fundo">
+                <label for="bgColorPicker">🎨 Cor do Fundo: 
+                    <input type="color" id="bgColorPicker" value="#121212">
+                </label>
+            </div>
+
+            <button class="accessibility-btn" id="ttsBtn" aria-label="Ouvir texto da matéria em voz alta">🔊 Ouvir Matéria</button>
+            <button class="accessibility-btn" id="increaseFontBtn" aria-label="Aumentar tamanho da fonte">A+</button>
+            <button class="accessibility-btn" id="decreaseFontBtn" aria-label="Diminuir tamanho da fonte">A-</button>
+            <button class="accessibility-btn" id="resetFontBtn" aria-label="Restaurar tamanho da fonte">A</button>
+            <button class="theme-toggle" id="themeToggleBtn">☀️ Modo Claro</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <article class="post-card" id="articleContent">
+            <div class="post-meta">
+                <span>📅 17 de Agosto de 2026</span>
+                <span>✍️ Por Marco Menezes / Licenciado de Gávea News</span>
+            </div>
+            
+            <h1 class="post-title">É oficial! Vasco da Gama Anuncia Contratação de Facundo Colidio</h1>
+            
+            <!-- Imagem Leve e Otimizada -->
+            <div class="post-image-container">
+                <img src="image_f8edc5.png" alt="Cruz de Malta estampada no manto sagrado do Vasco da Gama" class="post-image" loading="lazy">
+                <div class="image-caption">🔴 O manto do Gigante da Colina ganha mais um reforço de peso para a temporada.</div>
+            </div>
+
+            <div class="post-content">
+                <p>O Vasco da Gama usou as redes sociais para anunciar a contratação de Facundo Colidio. O atacante chegou ao Rio de Janeiro na última sexta-feira e aguardava a finalização dos trâmites burocráticos para ser formalizado como novo reforço vascaíno para a temporada.</p>
+
+                <!-- Dois Vídeos de YouTube Shorts Lado a Lado -->
+                <div class="shorts-grid">
+                    <div>
+                        <div class="post-shorts-wrapper">
+                            <iframe 
+                                src="https://www.youtube.com/embed/3KK8RJf3y40" 
+                                title="Anúncio e Bastidores - Vasco TV" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                        <div class="image-caption">📺 Anúncio oficial e apresentação do atleta.</div>
+                    </div>
+
+                    <div>
+                        <div class="post-shorts-wrapper">
+                            <iframe 
+                                src="https://www.youtube.com/embed/cYB6iI74ZXM" 
+                                title="Clima da Torcida e Repercussão" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                        <div class="image-caption">🔥 Repercussão da torcida e classificação recente.</div>
+                    </div>
+                </div>
+
+                <p>Na publicação oficial, o Vasco da Gama deu as boas-vindas ao jogador com um vídeo publicado nas redes sociais. Nele, é possível ver o atacante usando as cores vascaínas pela primeira vez, além de alguns dos seus lances com a camisa do seu ex-clube, o River Plate.</p>
+
+                <h3>Valores, Detalhes e Ficha Técnica do Acordo</h3>
+                <p>A diretoria cruzmaltina trabalhou intensamente nas últimas semanas para fechar a engenharia financeira do negócio. A negociação envolveu a aquisição de parte dos direitos econômicos junto ao clube argentino, garantindo opção de compra complementar em cláusulas por metas de desempenho atingidas ao longo da temporada.</p>
+
+                <div class="match-details">
+                    <ul>
+                        <li>💰 <strong>Investimento Inicial:</strong> 4,5 milhões de dólares (~R$ 22,9 milhões) por 50% dos direitos</li>
+                        <li>🤝 <strong>Opção Futura:</strong> Compra de mais 50% por 5 milhões de dólares (~R$ 25,5 milhões)</li>
+                        <li>⚽ <strong>Posição:</strong> Atacante / Centroavante (atua em todas as funções do ataque)</li>
+                        <li>📋 <strong>Clube de Origem:</strong> River Plate (Argentina)</li>
+                        <li>📝 <strong>Tempo de Contrato:</strong> 3 temporadas com opção de renovação por mais um ano</li>
+                        <li>Physical Status: Aprovado nos exames médicos realizados no CT Moacyr Barbosa</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <strong>Concorrência no Ataque:</strong> Contratado como centroavante, Facundo pode atuar nos três setores do ataque. A probabilidade é que ele dispute posição em uma das pontas ofensivas com David, Nuno Moreira, Marino Hinestroza e Adson, tendo em vista que o titular incontestável no comando ofensivo é o colombiano Andrés Gómez.
+                </div>
+
+                <h3>Carreira e Trajetória</h3>
+                <p>Facundo Colidio começou nas categorias de base do Boca Juniors e se transferiu para a Internazionale para atuar no sub-19. Porém, nunca atuou no time profissional e foi para o futebol belga, atuar no Sint-Truiden. Depois de duas temporadas, voltou à Argentina onde se destacou pelo Tigre.</p>
+                <p>Com 72 partidas disputadas, 11 gols marcados e 10 assistências pelo Tigre, viu River Plate e Boca Juniors disputarem a sua contratação. Ele optou pelo River e atuou por quatro temporadas até ser contratado pelo Vasco da Gama. Pelo time de Buenos Aires, fez 136 partidas, marcou 32 gols e deu 11 assistências.</p>
+
+                <h3>Expectativa para a Estreia e Situação Regularizatória</h3>
+                <p>Com o nome prestes a ser publicado no Boletim Informativo Diário (BID) da CBF, o atleta já realiza treinamentos intensivos no CT Moacyr Barbosa ao lado do grupo comandado pelo técnico Pedro Emanuel. O treinador elogiou a versatilidade do atleta e pretende utilizá-lo já na próxima rodada do Campeonato Brasileiro.</p>
+                <p>Existe a expectativa de que ele esteja devidamente regularizado a tempo e fique como opção no banco de reservas para os próximos compromissos em São Januário, acrescentando maior movimentação e poder de definição no setor ofensivo vascaíno.</p>
+
+                <div class="sources-box">
+                    <h4>📌 Fontes das Informações:</h4>
+                    <ul>
+                        <li>• Notícia original: <a href="https://www.terra.com.br/esportes/vasco/e-oficial-vasco-da-gama-anuncia-contratacao,2b6873dab1aa691c09d7d44f0575847dgh4s01lm.html" target="_blank" rel="noopener">Portal Terra (Gávea News)</a></li>
+                        <li>• Informações e História: <a href="https://vasco.com.br/historia/" target="_blank" rel="noopener">Site Oficial do Vasco</a></li>
+                        <li>• Vídeos e Cobertura: <a href="https://www.youtube.com/@vascodagama2108/shorts" target="_blank" rel="noopener">Vasco TV (Canal Oficial)</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="interactions">
+                <button class="like-btn" id="likeBtn">
+                    ❤️ Curtir
+                </button>
+                <span class="like-count"><span id="count">1998</span> curtidas</span>
+            </div>
+        </article>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Blog do Vasco - Todos os direitos reservados. Enquanto houver um coração infantil, o Vasco será imortal!</p>
+    </footer>
+
+    <script>
+        // Alterar Cor do Fundo via Seletor de Cor (Color Picker)
+        const bgColorPicker = document.getElementById('bgColorPicker');
+        
+        bgColorPicker.addEventListener('input', (e) => {
+            document.documentElement.style.setProperty('--bg-color', e.target.value);
+        });
+
+        // Alternar Tema (Escuro / Claro)
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const body = document.body;
+
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        body.setAttribute('data-theme', savedTheme);
+        updateThemeButtonText(savedTheme);
+
+        themeToggleBtn.addEventListener('click', () => {
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeButtonText(newTheme);
+            
+            // Atualizar o seletor visual de cor conforme o tema selecionado
+            bgColorPicker.value = newTheme === 'dark' ? '#121212' : '#f4f6f9';
+            document.documentElement.style.removeProperty('--bg-color');
+        });
+
+        function updateThemeButtonText(theme) {
+            themeToggleBtn.textContent = theme === 'dark' ? '☀️ Modo Claro' : '🌙 Modo Escuro';
+        }
+
+        // Sistema de Contagem de Curtidas
+        const likeBtn = document.getElementById('likeBtn');
+        const countSpan = document.getElementById('count');
+        let likes = 1998;
+        let liked = false;
+
+        likeBtn.addEventListener('click', () => {
+            if (!liked) {
+                likes++;
+                liked = true;
+                likeBtn.classList.add('liked');
+                likeBtn.innerHTML = '❤️ Curtido';
+            } else {
+                likes--;
+                liked = false;
+                likeBtn.classList.remove('liked');
+                likeBtn.innerHTML = '❤️ Curtir';
+            }
+            countSpan.textContent = likes;
+        });
+
+        // --- RECURSOS DE ACESSIBILIDADE ---
+
+        // 1. Controle de Tamanho de Fonte (A+, A-, A)
+        let currentFontSize = 16;
+        const root = document.documentElement;
+
+        document.getElementById('increaseFontBtn').addEventListener('click', () => {
+            if (currentFontSize < 24) {
+                currentFontSize += 2;
+                root.style.setProperty('--base-font-size', `${currentFontSize}px`);
+            }
+        });
+
+        document.getElementById('decreaseFontBtn').addEventListener('click', () => {
+            if (currentFontSize > 12) {
+                currentFontSize -= 2;
+                root.style.setProperty('--base-font-size', `${currentFontSize}px`);
+            }
+        });
+
+        document.getElementById('resetFontBtn').addEventListener('click', () => {
+            currentFontSize = 16;
+            root.style.setProperty('--base-font-size', '16px');
+        });
+
+        // 2. Leitura em Voz Alta (Text-to-Speech)
+        const ttsBtn = document.getElementById('ttsBtn');
+        let isSpeaking = false;
+        let utterance = null;
+
+        ttsBtn.addEventListener('click', () => {
+            if (!('speechSynthesis' in window)) {
+                alert('Seu navegador não suporta leitura em voz alta.');
+                return;
+            }
+
+            if (isSpeaking) {
+                window.speechSynthesis.cancel();
+                isSpeaking = false;
+                ttsBtn.innerHTML = '🔊 Ouvir Matéria';
+            } else {
+                const articleText = document.getElementById('articleContent').innerText;
+                utterance = new SpeechSynthesisUtterance(articleText);
+                utterance.lang = 'pt-BR';
+                utterance.rate = 1.0;
+
+                utterance.onend = () => {
+                    isSpeaking = false;
+                    ttsBtn.innerHTML = '🔊 Ouvir Matéria';
+                };
+
+                window.speechSynthesis.speak(utterance);
+                isSpeaking = true;
+                ttsBtn.innerHTML = '⏹️ Parar Leitura';
+            }
+        });
+    </script>
+</body>
+</html>
